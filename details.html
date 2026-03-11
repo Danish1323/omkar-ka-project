@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Details — EventNest</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎪</text></svg>" />
+</head>
+<body data-page="details">
+
+<!-- ─── NAVBAR ─────────────────────────────── -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🎪</div>
+      EventNest
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="create.html">Create</a></li>
+      <li><a href="details.html">Details</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="events.html" class="btn btn-ghost btn-sm">Browse</a>
+      <a href="create.html" class="btn btn-primary btn-sm">+ Create Event</a>
+    </div>
+    <button class="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<nav class="mobile-nav">
+  <a href="index.html">🏠 Home</a>
+  <a href="events.html">📅 Events</a>
+  <a href="create.html">✏️ Create Event</a>
+  <a href="details.html">🔎 Event Details</a>
+  <a href="pricing.html">💎 Pricing</a>
+</nav>
+
+<!-- ─── BREADCRUMB ────────────────────────── -->
+<div style="background:var(--bg2);border-bottom:1px solid var(--border);padding:10px 0;">
+  <div class="container" style="font-size:0.82rem;color:var(--text-muted);display:flex;align-items:center;gap:8px;">
+    <a href="index.html" style="color:var(--text-muted);transition:0.2s;" onmouseover="this.style.color='var(--primary-lt)'" onmouseout="this.style.color='var(--text-muted)'">Home</a>
+    <span>›</span>
+    <a href="events.html" style="color:var(--text-muted);transition:0.2s;" onmouseover="this.style.color='var(--primary-lt)'" onmouseout="this.style.color='var(--text-muted)'">Events</a>
+    <span>›</span>
+    <span id="detail-title" style="color:var(--text);">Loading…</span>
+  </div>
+</div>
+
+<!-- ─── DETAILS LAYOUT ────────────────────── -->
+<div class="container">
+  <div class="details-layout">
+
+    <!-- ── MAIN CONTENT ───────────────────── -->
+    <main class="details-main">
+
+      <!-- Event Banner -->
+      <div id="event-banner" class="event-banner">
+        <span style="font-size:5rem;">🎪</span>
+      </div>
+
+      <!-- Title & Badges -->
+      <div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px;">
+          <span id="detail-category-badge" class="badge badge-music">music</span>
+          <span id="promoted-badge" class="badge badge-promoted" style="display:none;">⭐ Promoted Event</span>
+          <span style="font-size:0.8rem;color:var(--text-muted);margin-left:auto;">🕐 <span id="days-until">—</span></span>
+        </div>
+        <h1 id="detail-title" style="font-size:clamp(1.6rem,3.5vw,2.4rem);font-family:'Syne',sans-serif;font-weight:800;margin-bottom:8px;">Loading…</h1>
+        <p style="color:var(--text-muted);font-size:0.9rem;">Organized by <strong id="detail-organizer" style="color:var(--text);">—</strong></p>
+      </div>
+
+      <!-- Reminder Banner -->
+      <div id="reminder-banner" class="reminder-banner" style="display:none;">
+        <span class="reminder-icon">⏰</span>
+        <div class="reminder-text">
+          <strong>Reminder Set!</strong>
+          This event is <span id="reminder-days">soon</span> — check your calendar.
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="details-card">
+        <h3>About This Event</h3>
+        <p id="detail-desc" style="color:var(--text-muted);line-height:1.8;font-size:0.95rem;">Loading description…</p>
+      </div>
+
+      <!-- Event Info List -->
+      <div class="details-card">
+        <h3>Event Details</h3>
+        <div class="info-list">
+          <div class="info-list-item">
+            <span class="info-icon">📅</span>
+            <div class="info-text">
+              <strong>Date</strong>
+              <span id="detail-date">—</span>
+            </div>
+          </div>
+          <div class="info-list-item">
+            <span class="info-icon">🕐</span>
+            <div class="info-text">
+              <strong>Time</strong>
+              <span id="detail-time">—</span>
+            </div>
+          </div>
+          <div class="info-list-item">
+            <span class="info-icon">📍</span>
+            <div class="info-text">
+              <strong>Venue</strong>
+              <span id="detail-venue">—</span>
+            </div>
+          </div>
+          <div class="info-list-item">
+            <span class="info-icon">👥</span>
+            <div class="info-text">
+              <strong>Guest Capacity</strong>
+              <span>Maximum <span id="detail-guestcap">—</span> attendees</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QR Pass Section (shown after RSVP) -->
+      <div id="pass-section" style="display:none;">
+        <div class="qr-pass">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+            <div>
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:4px;">🎫 Entry Pass</div>
+              <div style="font-size:0.8rem;color:var(--text-muted);">Present this at the venue entrance</div>
+            </div>
+            <span class="badge badge-promoted">✅ Confirmed</span>
+          </div>
+          <div style="display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;">
+            <!-- QR Grid -->
+            <div style="background:#fff;padding:10px;border-radius:10px;width:110px;height:110px;display:flex;align-items:center;justify-content:center;">
+              <div id="qr-grid-container" style="width:90px;height:90px;"></div>
+            </div>
+            <!-- Pass Info -->
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div>
+                <div style="font-size:0.72rem;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:2px;">Event</div>
+                <div id="pass-event" style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;">—</div>
+              </div>
+              <div>
+                <div style="font-size:0.72rem;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:2px;">Date &amp; Time</div>
+                <div id="pass-date" style="font-size:0.82rem;color:var(--text-muted);">—</div>
+              </div>
+              <div>
+                <div style="font-size:0.72rem;color:var(--text-dim);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:2px;">Pass ID</div>
+                <div id="pass-id" style="font-family:monospace;font-size:0.9rem;color:var(--primary-lt);letter-spacing:0.08em;font-weight:700;">—</div>
+              </div>
+            </div>
+          </div>
+          <!-- Dashed divider -->
+          <div style="border-top:2px dashed rgba(255,255,255,0.1);margin:18px 0;"></div>
+          <p style="font-size:0.78rem;color:var(--text-dim);text-align:center;">
+            This pass is non-transferable. Show QR or Pass ID at entry.
+          </p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ── SIDEBAR ────────────────────────── -->
+    <aside class="details-sidebar">
+
+      <!-- RSVP Widget -->
+      <div class="details-card">
+        <h3>RSVP for this Event</h3>
+        <div class="rsvp-widget">
+          <!-- Counter Display -->
+          <div class="rsvp-counter-display">
+            <div>
+              <div class="rsvp-number" id="rsvp-number">0</div>
+              <div class="rsvp-label">Attending</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="rsvp-capacity">
+                <strong id="rsvp-cap">0</strong>
+              </div>
+              <div style="font-size:0.75rem;color:var(--text-dim);">total seats</div>
+            </div>
+          </div>
+
+          <!-- Capacity Bar -->
+          <div>
+            <div class="capacity-bar" style="height:6px;">
+              <div id="rsvp-bar" class="capacity-fill low" style="width:0%"></div>
+            </div>
+            <div id="spots-left" style="font-size:0.8rem;color:var(--text-muted);margin-top:6px;">Loading…</div>
+          </div>
+
+          <!-- RSVP Button -->
+          <button id="rsvp-btn" class="btn btn-primary btn-full btn-lg">
+            🎟️ RSVP Now — It's Free
+          </button>
+
+          <!-- Event Full Message -->
+          <div id="event-full-msg" class="event-full-msg">
+            😔 This event is at full capacity.<br>
+            Check back for cancellations.
+          </div>
+        </div>
+      </div>
+
+      <!-- Reminder Card -->
+      <div class="details-card">
+        <h3>Set a Reminder</h3>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:14px;">Don't miss this event! We'll remind you before it starts.</p>
+        <button id="set-reminder-btn" class="btn btn-outline btn-full">
+          🔔 Set Reminder
+        </button>
+      </div>
+
+      <!-- Share Card -->
+      <div class="details-card">
+        <h3>Share This Event</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" onclick="navigator.clipboard.writeText(window.location.href).then(()=>showToast('Link copied!','success'))">
+            🔗 Copy Link
+          </button>
+          <a href="#" class="btn btn-ghost btn-sm">𝕏 Twitter</a>
+          <a href="#" class="btn btn-ghost btn-sm">📘 Facebook</a>
+        </div>
+      </div>
+
+      <!-- Similar Events -->
+      <div class="details-card">
+        <h3>More Events</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="details.html?id=EVT003" style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;background:var(--bg3);transition:0.2s;" onmouseover="this.style.background='var(--card-hover)'" onmouseout="this.style.background='var(--bg3)'">
+            <span style="font-size:1.5rem;">🧘</span>
+            <div><div style="font-size:0.88rem;font-weight:600;">Morning Yoga</div><div style="font-size:0.77rem;color:var(--text-muted);">Aug 10 · Bandra</div></div>
+          </a>
+          <a href="details.html?id=EVT004" style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:8px;background:var(--bg3);transition:0.2s;" onmouseover="this.style.background='var(--card-hover)'" onmouseout="this.style.background='var(--bg3)'">
+            <span style="font-size:1.5rem;">🍜</span>
+            <div><div style="font-size:0.88rem;font-weight:600;">Street Food Festival</div><div style="font-size:0.77rem;color:var(--text-muted);">Aug 28 · Carter Road</div></div>
+          </a>
+          <a href="events.html" class="btn btn-outline btn-sm btn-full" style="margin-top:6px;">View All Events →</a>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<!-- ─── FOOTER ────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="font-size:1.2rem;">
+          <div class="logo-icon">🎪</div> EventNest
+        </div>
+        <p>Mumbai's go-to platform for creating and discovering hyperlocal community events.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="events.html">Browse Events</a></li>
+          <li><a href="create.html">Create Event</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#">Music</a></li>
+          <li><a href="#">Technology</a></li>
+          <li><a href="#">Sports</a></li>
+          <li><a href="#">Food</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 EventNest · ITM Skills University · B.Tech CSE 2025-29</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">𝕏</a>
+        <a href="#" class="social-btn">📸</a>
+        <a href="#" class="social-btn">in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

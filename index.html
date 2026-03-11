@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventNest — Community Event Planner</title>
+  <meta name="description" content="Discover, create, and manage hyperlocal community events near you." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎪</text></svg>" />
+</head>
+<body data-page="index">
+
+<!-- ─── NAVBAR ─────────────────────────────── -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🎪</div>
+      EventNest
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="create.html">Create</a></li>
+      <li><a href="details.html">Details</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="events.html" class="btn btn-ghost btn-sm">Browse</a>
+      <a href="create.html" class="btn btn-primary btn-sm">+ Create Event</a>
+    </div>
+    <button class="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<nav class="mobile-nav">
+  <a href="index.html">🏠 Home</a>
+  <a href="events.html">📅 Events</a>
+  <a href="create.html">✏️ Create Event</a>
+  <a href="details.html">🔎 Event Details</a>
+  <a href="pricing.html">💎 Pricing</a>
+</nav>
+
+<!-- ─── HERO ──────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <!-- Left content -->
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          Mumbai's #1 Community Platform
+        </div>
+        <h1>
+          Discover &amp; Host<br>
+          <span class="accent-word">Local Events</span><br>
+          Near You
+        </h1>
+        <p class="hero-desc">
+          Create, publish and manage community events in minutes.
+          With RSVP tracking, entry passes, and reminder alerts —
+          everything your event needs is right here.
+        </p>
+        <div class="hero-actions">
+          <a href="events.html" class="btn btn-primary btn-lg">Browse Events</a>
+          <a href="create.html" class="btn btn-outline btn-lg">Host an Event</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num" data-count="1240" data-suffix="+">0+</div>
+            <div class="hero-stat-label">Events Hosted</div>
+          </div>
+          <div>
+            <div class="hero-stat-num" data-count="48600" data-suffix="+">0+</div>
+            <div class="hero-stat-label">Attendees</div>
+          </div>
+          <div>
+            <div class="hero-stat-num" data-count="320" data-suffix="+">0+</div>
+            <div class="hero-stat-label">Organizers</div>
+          </div>
+        </div>
+      </div>
+      <!-- Right visual -->
+      <div class="hero-visual">
+        <div class="hero-card-float" style="max-width:340px;margin:0 auto;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span class="badge badge-music">🎵 Music</span>
+            <span class="badge badge-promoted">⭐ Promoted</span>
+          </div>
+          <div style="font-size:3rem;text-align:center;padding:18px 0;background:rgba(168,85,247,0.15);border-radius:10px;margin:14px 0;">🎵</div>
+          <div class="card-event-title">Indie Music Night</div>
+          <div style="font-size:0.83rem;color:var(--text-muted);display:flex;flex-direction:column;gap:5px;margin-bottom:14px;">
+            <span>📅 August 15, 2025</span>
+            <span>📍 Rooftop Stage, Mumbai</span>
+          </div>
+          <div class="capacity-bar">
+            <div class="capacity-fill high" style="width:72%"></div>
+          </div>
+          <div class="mini-rsvp">
+            <div class="avatar-stack">
+              <div class="avatar" style="background:#a855f7;color:#fff;">A</div>
+              <div class="avatar" style="background:#06b6d4;color:#fff;">R</div>
+              <div class="avatar" style="background:#22c55e;color:#fff;">S</div>
+              <div class="avatar" style="background:#f97316;color:#fff;">+</div>
+            </div>
+            <span style="font-size:0.8rem;color:var(--text-muted)">87/120 going</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURES STRIP ────────────────────── -->
+<section class="features-strip">
+  <div class="container">
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">📝</div>
+        <h4>Easy Event Creation</h4>
+        <p>Publish events in under 2 minutes with our simple form</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🎫</div>
+        <h4>QR Entry Passes</h4>
+        <p>Auto-generated unique pass IDs for every attendee</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📊</div>
+        <h4>Live RSVP Tracking</h4>
+        <p>Real-time attendee count with guest cap enforcement</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔔</div>
+        <h4>Smart Reminders</h4>
+        <p>Automated alerts so no one misses your event</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURED EVENTS ───────────────────── -->
+<section class="featured-section" id="featured">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Happening Soon</span>
+      <h2>Featured Events</h2>
+      <p>Hand-picked events from our community — don't miss out!</p>
+    </div>
+    <div class="events-grid" id="featured-events-grid">
+      <!-- Populated by JS -->
+    </div>
+    <div style="text-align:center;margin-top:40px;">
+      <a href="events.html" class="btn btn-outline btn-lg">View All Events →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CATEGORIES ────────────────────────── -->
+<section class="categories-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Explore by Category</span>
+      <h2>Find Your Scene</h2>
+    </div>
+    <div class="cat-grid">
+      <a href="events.html?cat=music" class="cat-card" style="border-left:3px solid var(--music)">
+        <span class="cat-emoji">🎵</span>
+        <div class="cat-info">
+          <strong>Music</strong>
+          <span id="cat-count-music">1 event</span>
+        </div>
+      </a>
+      <a href="events.html?cat=tech" class="cat-card" style="border-left:3px solid var(--tech)">
+        <span class="cat-emoji">💻</span>
+        <div class="cat-info">
+          <strong>Technology</strong>
+          <span id="cat-count-tech">1 event</span>
+        </div>
+      </a>
+      <a href="events.html?cat=sports" class="cat-card" style="border-left:3px solid var(--sports)">
+        <span class="cat-emoji">🧘</span>
+        <div class="cat-info">
+          <strong>Sports &amp; Fitness</strong>
+          <span id="cat-count-sports">1 event</span>
+        </div>
+      </a>
+      <a href="events.html?cat=food" class="cat-card" style="border-left:3px solid var(--food)">
+        <span class="cat-emoji">🍜</span>
+        <div class="cat-info">
+          <strong>Food &amp; Drinks</strong>
+          <span id="cat-count-food">1 event</span>
+        </div>
+      </a>
+      <a href="events.html?cat=community" class="cat-card" style="border-left:3px solid var(--community)">
+        <span class="cat-emoji">🌊</span>
+        <div class="cat-info">
+          <strong>Community</strong>
+          <span id="cat-count-community">1 event</span>
+        </div>
+      </a>
+      <a href="events.html?cat=workshop" class="cat-card" style="border-left:3px solid var(--workshop)">
+        <span class="cat-emoji">📸</span>
+        <div class="cat-info">
+          <strong>Workshops</strong>
+          <span id="cat-count-workshop">1 event</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA SECTION ───────────────────────── -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner">
+      <h2>Ready to Host Your Own Event?</h2>
+      <p>Join 320+ organizers who trust EventNest to run their community events.</p>
+      <div class="cta-actions">
+        <a href="create.html" class="btn btn-primary btn-lg">Create Event — It's Free</a>
+        <a href="pricing.html" class="btn btn-outline btn-lg">See Pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="font-size:1.2rem;">
+          <div class="logo-icon">🎪</div> EventNest
+        </div>
+        <p>Mumbai's go-to platform for creating and discovering hyperlocal community events.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="events.html">Browse Events</a></li>
+          <li><a href="create.html">Create Event</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="events.html?cat=music">Music</a></li>
+          <li><a href="events.html?cat=tech">Technology</a></li>
+          <li><a href="events.html?cat=sports">Sports</a></li>
+          <li><a href="events.html?cat=food">Food</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 EventNest · ITM Skills University · B.Tech CSE 2025-29</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" aria-label="Twitter">𝕏</a>
+        <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+        <a href="#" class="social-btn" aria-label="LinkedIn">in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

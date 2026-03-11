@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Events — EventNest</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎪</text></svg>" />
+</head>
+<body data-page="events">
+
+<!-- ─── NAVBAR ─────────────────────────────── -->
+<nav class="navbar">
+  <div class="container nav-inner">
+    <a href="index.html" class="nav-logo">
+      <div class="logo-icon">🎪</div>
+      EventNest
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="create.html">Create</a></li>
+      <li><a href="details.html">Details</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="events.html" class="btn btn-ghost btn-sm">Browse</a>
+      <a href="create.html" class="btn btn-primary btn-sm">+ Create Event</a>
+    </div>
+    <button class="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<nav class="mobile-nav">
+  <a href="index.html">🏠 Home</a>
+  <a href="events.html">📅 Events</a>
+  <a href="create.html">✏️ Create Event</a>
+  <a href="details.html">🔎 Event Details</a>
+  <a href="pricing.html">💎 Pricing</a>
+</nav>
+
+<!-- ─── PAGE HERO ─────────────────────────── -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="container">
+    <span class="eyebrow" style="display:block;font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--primary-lt);margin-bottom:10px;">Discover</span>
+    <h1>Community Events</h1>
+    <p>Find the perfect event near you — music, workshops, sports, food &amp; more.</p>
+  </div>
+</section>
+
+<!-- ─── EVENTS SECTION ────────────────────── -->
+<section class="events-section">
+  <div class="container">
+
+    <!-- Toolbar -->
+    <div class="events-toolbar">
+      <div class="toolbar-left">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="event-search" placeholder="Search events, venues…" aria-label="Search events" />
+        </div>
+      </div>
+      <div class="toolbar-right">
+        <span class="events-count" id="events-count">Loading…</span>
+        <select class="sort-select" id="sort-select" aria-label="Sort events">
+          <option value="date">Sort: Date</option>
+          <option value="popular">Sort: Popular</option>
+          <option value="name">Sort: Name A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Filter Pills -->
+    <div class="filter-bar" style="margin-bottom:28px;" role="group" aria-label="Filter by category">
+      <button class="filter-pill active" data-filter="all">All Events</button>
+      <button class="filter-pill" data-filter="music">🎵 Music</button>
+      <button class="filter-pill" data-filter="tech">💻 Tech</button>
+      <button class="filter-pill" data-filter="sports">🧘 Sports</button>
+      <button class="filter-pill" data-filter="food">🍜 Food</button>
+      <button class="filter-pill" data-filter="community">🌊 Community</button>
+      <button class="filter-pill" data-filter="workshop">📸 Workshop</button>
+    </div>
+
+    <!-- Events Grid -->
+    <div class="events-grid" id="events-grid">
+      <!-- Populated by JS -->
+      <div style="grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted)">
+        <div style="font-size:2rem;margin-bottom:10px">⏳</div>
+        <p>Loading events…</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="font-size:1.2rem;">
+          <div class="logo-icon">🎪</div> EventNest
+        </div>
+        <p>Mumbai's go-to platform for creating and discovering hyperlocal community events.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="events.html">Browse Events</a></li>
+          <li><a href="create.html">Create Event</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="events.html?cat=music">Music</a></li>
+          <li><a href="events.html?cat=tech">Technology</a></li>
+          <li><a href="events.html?cat=sports">Sports</a></li>
+          <li><a href="events.html?cat=food">Food</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 EventNest · ITM Skills University · B.Tech CSE 2025-29</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn">𝕏</a>
+        <a href="#" class="social-btn">📸</a>
+        <a href="#" class="social-btn">in</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
