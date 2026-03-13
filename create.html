@@ -1,359 +1,221 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Create Event — EventNest</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎪</text></svg>" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEW HOST — EVENTNEST</title>
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="create">
 
-<!-- ─── NAVBAR ─────────────────────────────── -->
-<nav class="navbar">
-  <div class="container nav-inner">
-    <a href="index.html" class="nav-logo">
-      <div class="logo-icon">🎪</div>
-      EventNest
-    </a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="events.html">Events</a></li>
-      <li><a href="create.html">Create</a></li>
-      <li><a href="details.html">Details</a></li>
-      <li><a href="pricing.html">Pricing</a></li>
-    </ul>
-    <div class="nav-cta">
-      <a href="events.html" class="btn btn-ghost btn-sm">Browse</a>
-      <a href="create.html" class="btn btn-primary btn-sm">+ Create Event</a>
+<!-- --- HEADER & NAVBAR --- -->
+<header class="fade-in">
+  <nav class="navbar">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a href="index.html" class="navbar-brand">EVENTNEST</a>
+      <div class="d-none d-lg-flex">
+        <ul class="navbar-nav flex-row gap-4">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="events.html">Events</a></li>
+          <li class="nav-item"><a class="nav-link" href="create.html">Create</a></li>
+          <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="d-flex gap-3">
+        <a href="events.html" class="btn btn-white d-none d-md-inline-block">Archive</a>
+        <a href="create.html" class="btn btn-primary">Start Hosting</a>
+      </div>
     </div>
-    <button class="hamburger" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
-<nav class="mobile-nav">
-  <a href="index.html">🏠 Home</a>
-  <a href="events.html">📅 Events</a>
-  <a href="create.html">✏️ Create Event</a>
-  <a href="details.html">🔎 Event Details</a>
-  <a href="pricing.html">💎 Pricing</a>
-</nav>
+  </nav>
+</header>
 
-<!-- ─── PAGE HEADER ───────────────────────── -->
-<section class="page-hero">
-  <div class="page-hero-bg"></div>
+<!-- --- PAGE HERO --- -->
+<section class="hero-section fade-in" style="background: var(--nb-secondary);">
   <div class="container">
-    <span class="eyebrow" style="display:block;font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--primary-lt);margin-bottom:10px;">Organizer</span>
-    <h1>Create an Event</h1>
-    <p>Fill in the details below to publish your community event on EventNest.</p>
+    <div class="hero-tag">INITIATE</div>
+    <h1 class="hero-title fw-black text-white">LAUNCH<br>HOSTING</h1>
+    <p class="lead fw-bold mb-0 text-white">Scale your community influence through professional event management.</p>
   </div>
 </section>
 
-<!-- ─── CREATE LAYOUT ─────────────────────── -->
-<div class="container">
-  <div class="create-layout">
-
-    <!-- ── MAIN FORM ─────────────────────── -->
-    <div class="create-form-card">
-      <form id="create-event-form" novalidate>
-
-        <!-- Section 1: Basic Info -->
-        <p class="form-section-title">📋 Basic Information</p>
-        <div class="form-stack">
-
-          <div class="form-group">
-            <label class="form-label" for="event-title">
-              Event Title <span class="required">*</span>
-            </label>
-            <input
-              type="text"
-              id="event-title"
-              name="title"
-              class="form-control"
-              placeholder="e.g. Indie Music Night at the Rooftop"
-              required
-              maxlength="100"
-            />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="event-desc">
-              Description <span class="required">*</span>
-            </label>
-            <textarea
-              id="event-desc"
-              name="description"
-              class="form-control"
-              placeholder="Tell people what to expect at your event…"
-              required
-              maxlength="500"
-            ></textarea>
-            <span class="form-hint"><span id="desc-count">0</span>/500 characters</span>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="event-category">
-              Category <span class="required">*</span>
-            </label>
-            <div style="position:relative;">
-              <select id="event-category" name="category" class="form-control" id="category-indicator" required>
-                <option value="" disabled selected>Select a category</option>
-                <option value="music">🎵 Music</option>
-                <option value="tech">💻 Technology</option>
-                <option value="sports">🧘 Sports &amp; Fitness</option>
-                <option value="food">🍜 Food &amp; Drinks</option>
-                <option value="community">🌊 Community</option>
-                <option value="workshop">📸 Workshop</option>
-              </select>
+<!-- --- CREATE FORM SECTION --- -->
+<section class="container spacing-lg">
+  <div class="row g-5">
+    
+    <!-- Form Side -->
+    <div class="col-lg-7">
+      <div class="card p-5">
+        <h2 class="nb-heading h3 mb-5">EVENT SPECIFICATIONS</h2>
+        
+        <form id="create-event-form">
+          <div class="row g-4">
+            
+            <div class="col-12">
+              <label for="event-title" class="form-label fw-black small text-uppercase mb-2">Primary Identification</label>
+              <input type="text" id="event-title" name="event-title" class="form-control" placeholder="Session Title..." required>
             </div>
-            <div class="category-preview">
-              <span class="cat-dot music">Music</span>
-              <span class="cat-dot workshop">Workshop</span>
-              <span class="cat-dot sports">Sports</span>
-              <span class="cat-dot community">Community</span>
-              <span class="cat-dot food">Food</span>
-              <span class="cat-dot tech">Tech</span>
+
+            <div class="card p-5 mb-5">
+        <h3 class="nb-heading h4 mb-4">SPECIFICATIONS</h3>
+        <div class="row g-4">
+          <div class="col-md-6">
+            <label for="event-category" class="form-label extra-small fw-black text-uppercase">CLUSTER CATEGORY</label>
+            <select id="event-category" class="form-select" required>
+              <option value="music">MUSIC</option>
+              <option value="tech">TECH</option>
+              <option value="sports">SPORTS</option>
+              <option value="food">FOOD</option>
+              <option value="social">SOCIAL</option>
+              <option value="arts">ARTS</option>
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label for="event-guestcap" class="form-label extra-small fw-black text-uppercase">OCCUPANCY LIMIT: <span id="guestcap-display">100</span></label>
+            <input type="range" id="event-guestcap" class="form-range" min="10" max="1000" step="10" value="100">
+          </div>
+          <div class="col-12 mt-4">
+            <div class="form-check form-switch card p-3 border-dark border-2">
+              <input class="form-check-input ms-0 me-3" type="checkbox" id="event-promoted">
+              <label class="form-check-label fw-black small text-uppercase" for="event-promoted">ENABLE PREMIUM PROMOTION (PAID TIER)</label>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Divider -->
-        <div style="border-top:1px solid var(--border);margin:28px 0;"></div>
-
-        <!-- Section 2: Date, Time & Venue -->
-        <p class="form-section-title">📅 Date, Time &amp; Location</p>
-        <div class="form-stack">
-
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="event-date">
-                Date <span class="required">*</span>
-              </label>
-              <input
-                type="date"
-                id="event-date"
-                name="date"
-                class="form-control"
-                required
-              />
+            <div class="col-md-6">
+              <label for="event-date" class="form-label fw-black small text-uppercase mb-2">Deployment Date</label>
+              <input type="date" id="event-date" name="event-date" class="form-control" required>
             </div>
-            <div class="form-group">
-              <label class="form-label" for="event-time">
-                Time <span class="required">*</span>
-              </label>
-              <input
-                type="time"
-                id="event-time"
-                name="time"
-                class="form-control"
-                required
-              />
+
+            <div class="col-md-6">
+              <label for="event-time" class="form-label fw-black small text-uppercase mb-2">Commencement Time</label>
+              <input type="time" id="event-time" name="event-time" class="form-control" required>
             </div>
-          </div>
 
-          <div class="form-group">
-            <label class="form-label" for="event-venue">
-              Venue / Address <span class="required">*</span>
-            </label>
-            <input
-              type="text"
-              id="event-venue"
-              name="venue"
-              class="form-control"
-              placeholder="e.g. The Rooftop Stage, Carter Road, Bandra, Mumbai"
-              required
-            />
-          </div>
+            <div class="col-md-6">
+              <label for="event-venue" class="form-label fw-black small text-uppercase mb-2">Geometric Venue</label>
+              <input type="text" id="event-venue" name="event-venue" class="form-control" placeholder="Deployment Zone..." required>
+            </div>
 
-        </div>
+            <div class="col-12">
+              <label for="event-desc" class="form-label fw-black small text-uppercase mb-2">Operational Brief</label>
+              <textarea id="event-desc" name="event-desc" class="form-control" rows="5" placeholder="Detailed technical description of the session..." required></textarea>
+              <div class="text-end mt-2 small fw-bold opacity-50">CHARACTERS: <span id="desc-count">0</span> / 500</div>
+            </div>
 
-        <!-- Divider -->
-        <div style="border-top:1px solid var(--border);margin:28px 0;"></div>
+            <div class="col-12">
+              <label for="event-guestcap" class="form-label d-flex justify-content-between fw-black small text-uppercase mb-2">
+                Occupancy Limit <span>[<span id="guestcap-display">100</span>]</span>
+              </label>
+              <input type="number" id="event-guestcap" name="event-guestcap" class="form-control" placeholder="Max Attendees..." value="100" required>
+            </div>
 
-        <!-- Section 3: Capacity & Settings -->
-        <p class="form-section-title">👥 Capacity &amp; Settings</p>
-        <div class="form-stack">
-
-          <div class="form-group">
-            <label class="form-label" for="event-guestcap">
-              Guest Cap (Max Attendees) <span class="required">*</span>
-            </label>
-            <div style="display:flex;align-items:center;gap:16px;">
-              <input
-                type="number"
-                id="event-guestcap"
-                name="guestCap"
-                class="form-control"
-                placeholder="e.g. 100"
-                min="1"
-                max="10000"
-                required
-                style="flex:1"
-              />
-              <div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px 18px;font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;min-width:70px;text-align:center;">
-                <span id="guestcap-display">—</span>
+            <div class="col-12 mt-5">
+              <div class="d-flex flex-column flex-md-row gap-3">
+                <button type="submit" class="btn btn-primary px-5 py-3 flex-grow-1">PUBLISH SESSION</button>
+                <button type="button" class="btn btn-white px-5 py-3" id="save-draft-btn">STORE DRAFT</button>
               </div>
             </div>
-            <span class="form-hint">Registrations will be blocked when this limit is reached.</span>
+
           </div>
-
-          <div class="form-group">
-            <label class="form-label" for="event-organizer">Organizer Name</label>
-            <input
-              type="text"
-              id="event-organizer"
-              name="organizer"
-              class="form-control"
-              placeholder="Your name or organization"
-            />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="event-contact">Contact Email</label>
-            <input
-              type="email"
-              id="event-contact"
-              name="contactEmail"
-              class="form-control"
-              placeholder="organizer@example.com"
-            />
-          </div>
-
-          <!-- Promoted Toggle -->
-          <div style="display:flex;align-items:center;justify-content:space-between;background:rgba(255,209,102,0.06);border:1px solid rgba(255,209,102,0.15);border-radius:var(--radius-sm);padding:16px 20px;">
-            <div>
-              <div style="font-weight:600;font-size:0.93rem;">⭐ Promote This Event</div>
-              <div style="font-size:0.8rem;color:var(--text-muted);margin-top:3px;">Promoted events appear at the top of listings and get a highlighted badge.</div>
-            </div>
-            <label style="position:relative;display:inline-block;width:46px;height:26px;flex-shrink:0;">
-              <input type="checkbox" id="event-promoted" name="promoted" style="opacity:0;width:0;height:0;">
-              <span id="promoted-toggle" style="position:absolute;cursor:pointer;inset:0;background:rgba(255,255,255,0.1);border-radius:13px;border:1px solid var(--border);transition:0.3s;"></span>
-            </label>
-          </div>
-
-        </div>
-
-        <!-- Divider -->
-        <div style="border-top:1px solid var(--border);margin:28px 0;"></div>
-
-        <!-- Submit Buttons -->
-        <div class="create-submit-row">
-          <button type="button" id="save-draft-btn" class="btn btn-ghost">
-            💾 Save Draft
-          </button>
-          <button type="submit" class="btn btn-primary btn-lg">
-            🚀 Publish Event
-          </button>
-        </div>
-
-      </form>
+        </form>
+      </div>
     </div>
 
-    <!-- ── SIDEBAR ────────────────────────── -->
-    <aside class="create-sidebar">
-
-      <!-- Live Preview Card -->
-      <div class="sidebar-card">
-        <h4>👁️ Live Preview</h4>
-        <div style="background:var(--bg3);border-radius:10px;overflow:hidden;border:1px solid var(--border);">
-          <div style="height:100px;background:rgba(108,99,255,0.15);display:flex;align-items:center;justify-content:center;font-size:2.5rem;position:relative;">
-            🎪
-            <div style="position:absolute;top:10px;left:10px;">
-              <span id="preview-cat" class="badge badge-music">category</span>
-            </div>
+    <!-- Preview Side -->
+    <div class="col-lg-5">
+      <div class="sticky-top" style="top: 120px; z-index: 10;">
+        <h4 class="nb-heading h5 mb-4 opacity-50 text-uppercase">Archival Preview</h4>
+        
+        <div class="event-card-premium card">
+          <div class="card-img-wrapper" id="preview-img-wrapper" style="background: var(--nb-accent);">
+             <span id="preview-initial">E</span>
           </div>
-          <div style="padding:14px;">
-            <div id="preview-title" style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:8px;">Your Event Title</div>
-            <div style="font-size:0.8rem;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;">
-              <span>📅 <span id="preview-date">Select a date</span></span>
-              <span>📍 <span id="preview-venue">Venue</span></span>
+          <div class="card-body p-4">
+            <span class="badge mb-2" id="preview-cat-badge">CATEGORY</span>
+            <h3 class="h4 card-title mb-4" id="preview-title-display">Session Header</h3>
+            <div class="mb-4">
+              <div class="fw-bold small opacity-75 mb-1" id="preview-date-display">YYYY-MM-DD</div>
+              <div class="fw-bold small" id="preview-venue-display">VENUE ZONE</div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Tips Card -->
-      <div class="sidebar-card">
-        <h4>💡 Tips for a Great Event</h4>
-        <ul>
-          <li><span class="tip-icon">✏️</span> Write a clear, descriptive title</li>
-          <li><span class="tip-icon">📸</span> Add an engaging description</li>
-          <li><span class="tip-icon">📍</span> Include exact venue address</li>
-          <li><span class="tip-icon">👥</span> Set a realistic guest cap</li>
-          <li><span class="tip-icon">⭐</span> Promote for more visibility</li>
-        </ul>
+        <div class="card p-4 mt-4 bg-dark text-white border-0 shadow-none">
+          <p class="small fw-bold mb-0">NOTE: Ensure all technical specifications are accurate before final deployment. Modifying sessions after publication may require administrator override.</p>
+        </div>
       </div>
+    </div>
 
-      <!-- Pricing Nudge -->
-      <div class="sidebar-card" style="background:linear-gradient(135deg,rgba(108,99,255,0.12),rgba(168,85,247,0.08));border-color:rgba(108,99,255,0.25);">
-        <h4 style="color:var(--primary-lt);">Want More Reach?</h4>
-        <p style="font-size:0.83rem;color:var(--text-muted);margin-bottom:14px;">Promote your event to reach 10× more attendees with analytics, custom URL, and priority listing.</p>
-        <a href="pricing.html" class="btn btn-primary btn-sm btn-full">View Promoted Plans →</a>
-      </div>
-
-    </aside>
   </div>
-</div>
+</section>
 
-<!-- ─── FOOTER ────────────────────────────── -->
+<!-- --- FOOTER --- -->
 <footer>
   <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div class="nav-logo" style="font-size:1.2rem;">
-          <div class="logo-icon">🎪</div> EventNest
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <div class="footer-logo">EVENTNEST</div>
+        <p class="fw-bold opacity-75">Establishing the standard for community gathering in the digital age.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4 class="h5 mb-4">NAV</h4>
+        <ul class="list-unstyled p-0">
+          <li class="mb-2"><a href="events.html">ARCHIVE</a></li>
+          <li class="mb-2"><a href="create.html">NEW HOST</a></li>
+          <li class="mb-2"><a href="pricing.html">PRICING</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h4 class="h5 mb-4">SYSTEM</h4>
+        <ul class="list-unstyled p-0">
+          <li class="mb-2"><a href="#">RESOURCES</a></li>
+          <li class="mb-2"><a href="#">TERMS</a></li>
+          <li class="mb-2"><a href="#">PRIVACY</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h4 class="h5 mb-4">NETWORK</h4>
+        <div class="d-flex gap-3">
+          <a href="#" class="btn btn-white p-2">TW</a>
+          <a href="#" class="btn btn-white p-2">IG</a>
+          <a href="#" class="btn btn-white p-2">LN</a>
         </div>
-        <p>Mumbai's go-to platform for creating and discovering hyperlocal community events.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Platform</h4>
-        <ul>
-          <li><a href="events.html">Browse Events</a></li>
-          <li><a href="create.html">Create Event</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Categories</h4>
-        <ul>
-          <li><a href="#">Music</a></li>
-          <li><a href="#">Technology</a></li>
-          <li><a href="#">Sports</a></li>
-          <li><a href="#">Food</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Support</h4>
-        <ul>
-          <li><a href="#">Help Center</a></li>
-          <li><a href="#">Terms of Service</a></li>
-          <li><a href="#">Privacy Policy</a></li>
-        </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p>© 2025 EventNest · ITM Skills University · B.Tech CSE 2025-29</p>
-      <div class="footer-socials">
-        <a href="#" class="social-btn">𝕏</a>
-        <a href="#" class="social-btn">📸</a>
-        <a href="#" class="social-btn">in</a>
-      </div>
+    <hr class="border-white mt-5">
+    <div class="text-center mt-4">
+      <p class="small fw-black mb-0 opacity-50 text-uppercase">© 2025 EVENTNEST · ITM SKILLS UNIVERSITY · B.TECH CSE 2025-29</p>
     </div>
   </div>
 </footer>
 
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="script.js"></script>
 <script>
-  // Promoted toggle styling
-  const cb = document.getElementById('event-promoted');
-  const knob = document.getElementById('promoted-toggle');
-  if (cb && knob) {
-    cb.addEventListener('change', () => {
-      knob.style.background = cb.checked ? 'var(--gold)' : 'rgba(255,255,255,0.1)';
-      knob.style.borderColor = cb.checked ? 'var(--gold)' : 'var(--border)';
-    });
-  }
+  // Simplified Preview logic
+  const titleInput = document.getElementById('event-title');
+  const catInput = document.getElementById('event-category');
+  const dateInput = document.getElementById('event-date');
+  const venueInput = document.getElementById('event-venue');
+  
+  const previewTitle = document.getElementById('preview-title-display');
+  const previewCat = document.getElementById('preview-cat-badge');
+  const previewDate = document.getElementById('preview-date-display');
+  const previewVenue = document.getElementById('preview-venue-display');
+  const previewInitial = document.getElementById('preview-initial');
+
+  titleInput.addEventListener('input', () => previewTitle.textContent = titleInput.value || 'Session Header');
+  catInput.addEventListener('change', () => {
+    previewCat.textContent = catInput.value.toUpperCase();
+    previewInitial.textContent = catInput.value.charAt(0).toUpperCase();
+  });
+  dateInput.addEventListener('input', () => previewDate.textContent = dateInput.value || 'YYYY-MM-DD');
+  venueInput.addEventListener('input', () => previewVenue.textContent = venueInput.value || 'VENUE ZONE');
 </script>
 </body>
 </html>
